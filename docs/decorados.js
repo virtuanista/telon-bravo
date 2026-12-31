@@ -120,7 +120,7 @@ function dormilon(c, w, h) {
   [-1, 1].forEach(s => { traza(c, P.ocreO, 13, k => { k.moveTo(m + s * r * .55, y + r * .8); k.lineTo(m + s * r * .8, h - 7); }); });
   esfera(c, m, y, r); cara(c, m, y + r * .06, r * .66);
   pinta(c, P.turq, k => { k.moveTo(m - r * .82, y - r * .52); k.quadraticCurveTo(m - r * .3, y - r * 1.7, m + r * .82, y - r * 1.36); k.quadraticCurveTo(m + r * 1.1, y - r * 1.1, m + r * 1.02, y - r * .72); k.lineTo(m + r * .8, y - r * .56); k.quadraticCurveTo(m, y - r * .98, m - r * .82, y - r * .52); });
-  traza(c, P.crema, 24, k => { k.moveTo(m - r * .8, y - r * .56); k.quadraticCurveTo(m, y - r * .98, m + r * .8, y - r * .56); }); disco(c, P.rosaC, m + r * 1.01, y - r * .66, 17);
+  traza(c, P.rosa, 26, k => { k.moveTo(m - r * .8, y - r * .56); k.quadraticCurveTo(m, y - r * .98, m + r * .8, y - r * .56); }); disco(c, P.rosaC, m + r * 1.01, y - r * .66, 17);
 }
 
 const seto = (a, b, r) => (c, w, h) => { for (let x = 0; x < w + r; x += r * 1.5) disco(c, a, x, r + (x * 7 % 11), r); pinta(c, a, k => k.rect(0, r, w, h)); c.globalAlpha = .8; for (let y = r * 1.2, q = 0; y < h; y += r * .8, q++) for (let x = q % 2 ? r * .6 : 0; x < w; x += r * 1.2) traza(c, b, 4, k => k.arc(x, y, r * .36, Math.PI * 1.1, Math.PI * 1.9)); c.globalAlpha = 1; };
@@ -156,8 +156,8 @@ const OBRAS = [
       { w: 0, h: 270, x: 0, y: H, z: .3, d: casas([P.turqC, P.rosa, P.turq], 4) },
       { w: 0, h: 178, x: 0, y: H - 6, z: .6, d: viaducto },
       { w: 270, h: 168, x: -Math.min(W * .06, 80), y: H - 174, z: .75, mece: .4, d: tranvia },
-      { w: 210, h: 250, x: -W / 2 + 74, y: H, z: 1, d: casas([P.rosaO, P.ocre], 1) },
-      { w: 220, h: 216, x: W / 2 - 70, y: H, z: 1, d: casas([P.ocre, P.rosaO], 6) },
+      { w: 210, h: 250, x: -W / 2 + (W < 800 ? 0 : 74), y: H, z: 1, d: casas([P.rosaO, P.ocre], 1) },
+      { w: 220, h: 216, x: W / 2 - (W < 800 ? 0 : 70), y: H, z: 1, d: casas([P.ocre, P.rosaO], 6) },
     ],
   },
   {

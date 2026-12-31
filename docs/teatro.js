@@ -192,13 +192,15 @@ function dibujar() {
   ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .5; const b = ctx.createRadialGradient(luz.x, luz.y, 0, luz.x, luz.y, r); b.addColorStop(0, '#fff'); b.addColorStop(1, '#fff0'); ctx.fillStyle = b; ctx.fillRect(0, 0, W, H);
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   // Sombra que el propio telón deja caer sobre el decorado.
-  ctx.lineJoin = 'round'; ctx.strokeStyle = '#12060c';
-  for (const p of panos) for (let a = 1; a <= 9; a++) {
-    ctx.globalAlpha = .13; ctx.lineWidth = a * 15 * s; ctx.beginPath();
-    for (let j = 0; j < FILAS; j++) { const x = p.x[j * COLS + COLS - 1]; ctx.lineTo(p.lado ? W - x : x, j / (FILAS - 1) * H); }
-    ctx.stroke();
+  // Va por tramos inclinados que siguen la curva del borde.
+  const largo = 78 * s, fundido = ctx.createLinearGradient(0, 0, largo, 0);
+  [[0, 'c4'], [.25, '80'], [.5, '42'], [.75, '16'], [1, '00']].forEach(([k, a]) => fundido.addColorStop(k, '#12060c' + a));
+  ctx.fillStyle = fundido;
+  for (const p of panos) for (let j = 0; j < FILAS - 1; j++) {
+    const y0 = Math.round(j / (FILAS - 1) * H * dpr), y1 = Math.round((j + 1) / (FILAS - 1) * H * dpr), a = p.x[j * COLS + COLS - 1], b = p.x[(j + 1) * COLS + COLS - 1], m = p.lado ? -1 : 1;
+    ctx.setTransform(m * dpr, 0, m * (b - a) * dpr / (y1 - y0), 1, (p.lado ? W - a : a) * dpr, y0); ctx.fillRect(-20, 0, largo + 20, y1 - y0);
   }
-  ctx.globalAlpha = 1;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   for (const f of flores) { ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.a); traza(ctx, P.turqO, 3, k => { k.moveTo(0, 0); k.lineTo(0, f.r * 3.2); }); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; disco(ctx, f.c, Math.cos(a) * f.r * .6, Math.sin(a) * f.r * .6, f.r * .62); } disco(ctx, P.crema, 0, 0, f.r * .38); ctx.restore(); }
   pintor.pintar(panos, W, H, luz);
 }
