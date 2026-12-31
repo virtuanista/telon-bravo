@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telón Bravo · Aparta la tela y descubre la obra</title>
+<meta name="description" content="Un teatro tapado por un telón de terciopelo que se agarra y se aparta con la mano. Detrás esperan tres obras con decorados de cartón y un cañón de luz.">
+<meta name="author" content="Pepe Alvar">
+<meta name="theme-color" content="#0b2a20">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="canonical" href="https://virtuanista.github.io/telon-bravo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Telón Bravo">
+<meta property="og:description" content="Agarra el telón, apártalo y descubre qué obra se esconde esta noche.">
+<meta property="og:url" content="https://virtuanista.github.io/telon-bravo/">
+<meta property="og:image" content="https://virtuanista.github.io/telon-bravo/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fuentes/alfa-slab-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script src="decorados.js" defer></script>
+<script src="tela.js" defer></script>
+<script src="sonido.js" defer></script>
+<script src="teatro.js" defer></script>
+</head>
+<body class="cerrado">
+<header><h1>Telón Bravo</h1></header>
+<main>
+  <div class="boca" id="boca">
+    <canvas id="escena" role="img" aria-label="Telón cerrado"></canvas>
+    <canvas id="tela" aria-hidden="true"></canvas>
+    <p class="pista pista-telon" id="pista" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><path d="M27 5 11 20l16 15"/></svg>
+      <span id="pista-izq">Agarra</span><span id="pista-der">y aparta</span>
+      <svg viewBox="0 0 40 40"><path d="M13 5l16 15-16 15"/></svg>
+    </p>
+    <p class="pista-luz" id="pista-luz" aria-hidden="true">Mueve el foco</p>
+    <div class="candilejas" aria-hidden="true"></div>
+  </div>
+  <section class="programa" aria-label="Programa">
+    <div class="hoja" aria-live="polite">
+      <div class="cara cara-cerrada">
+        <div>
+          <h2 id="lema">¿Qué se esconde hoy?</h2>
+          <p id="sublema">Tira de la tela por donde quieras.</p>
+        </div>
+        <div class="entradas">
+          <ol id="entradas" aria-label="Obras vistas"></ol>
+          <p id="cuenta"></p>
+        </div>
+      </div>
+      <div class="cara cara-abierta">
+        <div>
+          <h2 id="titulo"></h2>
+          <p id="fecha"></p>
+        </div>
+        <dl id="reparto"></dl>
+      </div>
+    </div>
+    <div class="mandos">
+      <button id="cuerda" class="cuerda" type="button">Abrir el telón</button>
+      <button id="sonido" class="sonido" type="button" aria-pressed="true" aria-label="Sonido">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path class="caja" d="M5 12v8h5l7 6V6l-7 6z"/><path class="ondas" d="M21 11.500q4 4.500 0 9M24.500 8q7 8 0 16"/><path class="tacha" d="m21 12 8 8m0-8-8 8"/></svg>
+      </button>
+      <p class="firma">Hecho por <a href="https://github.com/virtuanista">Pepe Alvar</a></p>
+    </div>
+  </section>
+</main>
+<noscript><p class="sin-js">El telón necesita JavaScript para moverse.</p></noscript>
+</body>
+</html>
